@@ -20319,6 +20319,180 @@ VB_PRACTICE_SETS.push(
 Object.assign(VB_SET_CH, {"v11-word": "vb-ch11", "v11-arti": "vb-ch11", "v11-rev": "vb-ch11", "v12-word": "vb-ch12", "v12-arti": "vb-ch12", "v12-rev": "vb-ch12", "v13-word": "vb-ch13", "v13-arti": "vb-ch13", "v13-rev": "vb-ch13", "v14-word": "vb-ch14", "v14-arti": "vb-ch14", "v14-rev": "vb-ch14", "v15-word": "vb-ch15", "v15-arti": "vb-ch15", "v15-rev": "vb-ch15"});
 
 
+/* ============================================================
+   CHAPTER 16 — AFFIXES (tambahan baru; sistem lama tidak diubah)
+   Materi + Latihan Soal. Data dari catatan tulisan tangan.
+   ============================================================ */
+const AF_NUM = [['mono','uni','1'],['di','di / duo','2'],['tri','tri','3'],['tetra','quart','4'],['penta','quint','5'],['hexa','sext','6'],['hepta','septi','7'],['octo','octa','8'],['ennea','novem','9'],['deca','decem','10'],['hecto','centi','100'],['kilo','mili','1000'],['hemi','semi','½ (setengah)'],['poly','multi','banyak']];
+const AF_NEG = [
+ ['un','tidak','unhappy, unfair, uncertain'],
+ ['in','tidak / bukan / nir','inactive, indirect, incomplete'],
+ ['il','tidak / bukan / nir','illegal, illogical, illegitimate'],
+ ['im','tidak / bukan / nir','impossible, immature'],
+ ['ir','tidak / bukan / nir','irregular, irresponsible, irrational'],
+ ['dis','tidak','disagree, disappear, disconnect'],
+ ['non','bukan / tanpa','nonsense, non-profit, non-smoker'],
+ ['a / an','tanpa / ketiadaan / tidak ada','amoral, anarchy'],
+ ['anti','melawan / menentang / anti terhadap','antisocial, antivirus'],
+ ['counter','melawan / berlawanan arah','counterattack, counteract'],
+ ['mis','salah / keliru / buruk','misunderstand, mislead'],
+ ['mal','buruk / jahat / rusak / malfungsi','malnutrition, malfunction'],
+ ['de','menghilangkan / menurunkan / melepaskan','deactivate, devalue, defrost'],
+ ['dys','buruk / sulit / keliru / gangguan','dysfunction, dyslexia'],
+ ['sub','di bawah standar','substandard, subnormal, subzero'],
+ ['hypo','kekurangan','hypoglycemia, hypothermia']
+];
+/* [kata lengkap, prefix, arti] */
+const AF_NEGW = [['unhappy','un','tidak bahagia'],['unfair','un','tidak adil'],['uncertain','un','tidak pasti'],['inactive','in','tidak aktif'],['indirect','in','tidak langsung'],['incomplete','in','tidak lengkap'],['illegal','il','melanggar hukum'],['illogical','il','tidak logis'],['illegitimate','il','tidak sah'],['impossible','im','tidak mungkin'],['immature','im','belum dewasa'],['irregular','ir','tidak teratur'],['irresponsible','ir','tidak bertanggung jawab'],['irrational','ir','tidak rasional'],['disagree','dis','tidak setuju'],['disappear','dis','menghilang'],['disconnect','dis','memutuskan hubungan'],['nonsense','non','omong kosong'],['non-smoker','non','bukan perokok'],['amoral','a','tanpa moral'],['antisocial','anti','anti sosial'],['antivirus','anti','penangkal virus'],['counterattack','counter','serangan balasan'],['misunderstand','mis','salah paham'],['mislead','mis','menyesatkan'],['malnutrition','mal','kekurangan gizi'],['malfunction','mal','tidak berfungsi'],['deactivate','de','menonaktifkan'],['devalue','de','menurunkan nilai'],['defrost','de','mencairkan es'],['substandard','sub','di bawah standar'],['subnormal','sub','di bawah normal'],['subzero','sub','di bawah nol'],['hypoglycemia','hypo','gula darah rendah'],['hypothermia','hypo','suhu tubuh terlalu rendah']];
+/* [prefix, contoh] untuk tabel; AF_REL untuk latihan [kata, prefix, arti] */
+const AF_RELT = [['ambi','ambiguous'],['amphi','amphibian, amphitheater'],['pro','prorevolution, proactive, prodemocracy'],['co','cooperation, coworker, co-pilot'],['sub','subdistrict, subchapter, sub-unit'],['en / be + verb','enhance, enlarge, befriend'],['trans','transmigration, transportation, transgender'],['ex','ex-boyfriend, ex-girlfriend, ex-wife, ex-husband, ex-president'],['neo','neo-politic, neocolonialism'],['extra','extracurricular, extra energy, extraterrestrial'],['retro','retrocognition, retrospective'],['inter','international, internal, internet'],['intra','intraschool, intracell'],['para','paranormal, paramedic'],['pre','preposition, prediction, pre-order'],['post','post-production, post-colonialism'],['re','reform, revolution, recovery, research'],['tele','telegram, telephone, teleportation, telescope']];
+const AF_REL = [['ambiguous','ambi','bermakna ganda'],['amphibian','amphi','amfibi'],['amphitheater','amphi','teater berbentuk bundar'],['proactive','pro','proaktif'],['prodemocracy','pro','pro-demokrasi'],['cooperation','co','kerja sama'],['coworker','co','rekan kerja'],['subdistrict','sub','subdistrik / kecamatan'],['subchapter','sub','subbab'],['enlarge','en','memperbesar'],['enhance','en','meningkatkan'],['befriend','be','berteman dengan'],['transportation','trans','transportasi'],['transmigration','trans','transmigrasi'],['ex-wife','ex','mantan istri'],['ex-president','ex','mantan presiden'],['neocolonialism','neo','neokolonialisme'],['extracurricular','extra','ekstrakurikuler'],['extraterrestrial','extra','makhluk luar bumi'],['retrospective','retro','melihat ke masa lalu'],['international','inter','antarbangsa'],['intraschool','intra','di dalam sekolah'],['paranormal','para','di luar nalar'],['paramedic','para','tenaga medis pendamping'],['prediction','pre','ramalan / prediksi'],['pre-order','pre','pesan di muka'],['post-colonialism','post','pascakolonialisme'],['recovery','re','pemulihan'],['research','re','penelitian'],['telephone','tele','telepon'],['telescope','tele','teleskop']];
+/* [kelas, judul, [[akhiran, 'contoh, contoh'], ...]] */
+const AF_SUF = [
+ ['Noun (benda)','Verbs / Nouns +',[['age','usage, shortage, percentage, coverage'],['al','arrival, betrayal, portrayal'],['dom','kingdom, wisdom, freedom, boredom'],['ery / ory','delivery, stationery, laboratory'],['hood','childhood, neighborhood, manhood, brotherhood, sisterhood, motherhood, fatherhood'],['ing','cooking, swimming, singing'],['ion / tion','station, information, administration'],['ism','nationalism, tourism, socialism'],['ment','engagement, agreement, entertainment'],['ship','relationship, friendship, scholarship'],['ure','structure, adventure, venture, feature']]],
+ ['Noun (benda)','Adjectives +',[['cy / acy','agency, emergency, legacy'],['ance / ence','entrance, difference, performance, diligence'],['ish / ese','British, Japanese, Chinese'],['ity','quality, quantity, personality, activity'],['ness','illness, fitness, sadness, happiness'],['y / ty','honesty, cruelty']]],
+ ['Noun (orang)','Verbs +',[['or','actor, corruptor, director, moderator'],['ee','employee, interviewee, awardee'],['er','user, employer, player, interviewer'],['ess','actress, waitress, princess'],['ant / ent','student, resident, president, applicant, accountant']]],
+ ['Noun (orang)','Nouns +',[['ist','specialist, scientist, vocalist'],['ian','Indonesian, Australian'],['ish / ese','Japanese, Sundanese, Polish, Swedish'],['eer','engineer, pioneer, puppeteer']]],
+ ['Adjective','Nouns +',[['al','tropical, medical, magical, critical'],['ary','complimentary, dietary, cautionary'],['ful','beautiful, wonderful, cheerful, colorful, hopeful'],['ic','fantastic, heroic, iconic, energic'],['ish','British, Spanish, Polish'],['less','stainless, homeless, cashless'],['ly','daily, weekly, monthly'],['ous','delicious, dangerous, famous'],['y','sandy, rocky, rainy']]],
+ ['Adjective','Verbs +',[['able / ible','capable, available, usable'],['ant / ent','different, dependent, important'],['ed / en','tired, crowded, eaten, fallen'],['ing','amazing, crying, trying'],['ive','active, negative, positive']]],
+ ['Verb','Akhiran pembentuk verb',[['ate','create, impersonate, generate'],['fy / ify','satisfy, identify'],['en','deepen, strengthen, widen'],['ise / ize','personalize, rationalize, socialize']]],
+ ['Adverb','Adjective +',[['ly','beautifully, hopefully, slowly'],['ward(s)','backwards, eastwards'],['wise','clockwise, flavorwise']]]
+];
+/* [kalimat, benar, salah1, salah2, penjelasan] */
+const AF_SENT = [
+ ['He felt ___ because he lost his phone.','unhappy','inhappy','dishappy','un- + happy = unhappy (tidak bahagia).'],
+ ['It is ___ to finish the work in ten minutes.','impossible','unpossible','inpossible','im- dipakai di depan possible: impossible (tidak mungkin).'],
+ ['It is ___ to park here. The sign says no parking.','illegal','unlegal','imlegal','il- dipakai di depan legal: illegal.'],
+ ['I ___ with you. I think the plan is bad.','disagree','unagree','nonagree','dis- + agree = disagree (tidak setuju).'],
+ ['My uncle is a ___. He never smokes.','non-smoker','un-smoker','dis-smoker','non- = bukan: non-smoker.'],
+ ['Eating too little food can cause ___.','malnutrition','disnutrition','unnutrition','mal- = buruk: malnutrition (kekurangan gizi).'],
+ ['My ___ and I work in the same office.','coworker','proworker','subworker','co- = bersama: coworker (rekan kerja).'],
+ ['We join an ___ activity after school, like basketball.','extracurricular','precurricular','subcurricular','extra- + curricular = extracurricular.'],
+ ['She is my ___. We broke up last year.','ex-girlfriend','pre-girlfriend','re-girlfriend','ex- = mantan: ex-girlfriend.'],
+ ['The ___ asked the candidate five questions.','interviewer','interviewee','interviewing','-er = orang yang melakukan: interviewer (pewawancara).'],
+ ['The ___ answered every question confidently.','interviewee','interviewer','interviewor','-ee = orang yang dikenai: interviewee (yang diwawancarai).'],
+ ['The doctor is a ___ in children\'s health.','specialist','specialor','specialeer','-ist + noun: specialist.'],
+ ['The ___ designed the bridge.','engineer','engineist','engineian','-eer: engineer.'],
+ ['Our ___ has lasted since high school.','friendship','friendhood','friendment','-ship: friendship.'],
+ ['He enjoys being a father. He loves ___.','fatherhood','fatherdom','fatherment','-hood: fatherhood.'],
+ ['It was a ___ trip with beautiful views.','wonderful','wonderly','wonderic','wonder + -ful = wonderful.'],
+ ['The ___ man has no place to live.','homeless','homeful','homeous','-less = tanpa: homeless.'],
+ ['The food at that restaurant is ___.','delicious','deliciful','deliciic','-ous: delicious.'],
+ ['The traffic moved ___ because of the rain.','slowly','slowward','slowwise','adjective + -ly = adverb: slowly.'],
+ ['Turn the key ___.','clockwise','clockward','clockly','-wise: clockwise.'],
+ ['She is a ___ person who always sees the good side.','positive','positant','positable','-ive: positive.'],
+ ['This app is ___ in all countries.','available','availant','availive','-able / -ible: available.'],
+ ['Exercise can ___ your muscles.','strengthen','strengthate','strengthify','-en membentuk verb: strengthen.'],
+ ['We need to ___ the problem first.','identify','identiate','identiize','-fy / -ify membentuk verb: identify.']
+];
+
+/* helper tampilan materi */
+function afRows(arr){ return arr.map(r=>['<b>'+r[0]+'</b>', r[1]]); }
+function afSufSec(cls, kinds){
+  return kinds.map(g=>`<b>${g[1]}</b>` + vbTable(['Suffix','Contoh'], g[2].map(r=>['<b>-'+r[0]+'</b>', r[1]]))).join('');
+}
+VOCABBUILD_CHAPTERS.push({
+  id:'vb-ch16', title:'Chapter 16 — Affixes',
+  sections:[
+    vbSec('Apa itu Affixes?', 'Affix adalah imbuhan yang ditempel pada kata dasar untuk mengubah arti atau kelas katanya. Ada empat jenis: <mark>Prefixes</mark> (awalan, di depan kata), <mark>Infixes</mark> (sisipan, di tengah kata), <mark>Suffixes</mark> (akhiran, di belakang kata), dan <mark>Circumfixes</mark> (awalan dan akhiran sekaligus). Prefix dibagi tiga: <b>Numbers</b>, <b>Negative</b>, <b>Relationship</b>. Suffix dibagi menurut kelas kata yang dibentuk: <b>Noun</b> (benda dan orang), <b>Adjective</b>, <b>Verb</b>, dan <b>Adverb</b>.'),
+    vbSec('Prefixes 1 — Numbers', 'Prefix angka berasal dari bahasa Yunani (Greek) dan Latin. Contoh: <b>tri</b>angle (3 sudut), <b>uni</b>form, <b>poly</b>glot (banyak bahasa), <b>multi</b>national, <b>kilo</b>meter, <b>semi</b>circle.' + vbTable(['Angka','Greek','Latin'], AF_NUM.map(r=>['<b>'+r[2]+'</b>', r[0], r[1]]))),
+    vbSec('Prefixes 2 — Negative', 'Prefix yang membuat arti kata menjadi negatif atau berlawanan.' + vbTable(['Prefix','Arti','Contoh'], AF_NEG.map(r=>['<b>'+r[0]+'-</b>', r[1], r[2]])) + '<i>Contoh <b>counteract</b>, <b>dysfunction</b>, dan <b>dyslexia</b> saya tambahkan sendiri karena contoh di catatan kurang terbaca atau belum ada.</i>'),
+    vbSec('Prefixes 3 — Relationship', 'Prefix yang menunjukkan hubungan, posisi, atau waktu.' + vbTable(['Prefix','Contoh'], AF_RELT.map(r=>['<b>'+r[0]+(r[0].indexOf('+')<0?'-':'')+'</b>', r[1]])) + '<i>Contoh <b>enhance</b> saya tulis sesuai ejaan yang benar (di catatan terbaca enchance).</i>'),
+    vbSec('Suffixes 1 — Noun (Things)', 'Akhiran yang membentuk <mark>noun benda / konsep</mark>.' + afSufSec('n', AF_SUF.slice(0,2)) + '<i>Akhiran -ion / -tion juga muncul sebagai -sion (dari kata berakhiran -t atau -de), misalnya decide → decision.</i>'),
+    vbSec('Suffixes 2 — Noun (Person)', 'Akhiran yang membentuk <mark>noun orang</mark>.' + afSufSec('p', AF_SUF.slice(2,4))),
+    vbSec('Suffixes 3 — Adjective', 'Akhiran yang membentuk <mark>adjective</mark>.' + afSufSec('a', AF_SUF.slice(4,6)) + '<i>Contoh <b>important</b> dan <b>active</b> saya pakai karena tulisan di catatan kurang jelas.</i>'),
+    vbSec('Suffixes 4 — Verb & Adverb', 'Akhiran pembentuk <mark>verb</mark> dan <mark>adverb</mark>.' + afSufSec('v', AF_SUF.slice(6,8)) + '<i>-ise dipakai di Inggris Britania, -ize di Inggris Amerika (personalise / personalize).</i>'),
+    vbSec('Infixes & Circumfixes', '<b>Infix</b> (sisipan) adalah imbuhan yang disisipkan di tengah kata. Dalam bahasa Inggris hampir tidak ada; bahasa Indonesia punya, misalnya <i>tunjuk → telunjuk</i> dan <i>gigi → gerigi</i>.<br><b>Circumfix</b> adalah awalan dan akhiran yang dipasang bersamaan pada satu kata dasar. Contoh Indonesia: <i>ke-…-an</i> (adil → keadilan), <i>per-…-an</i> (kerja → pekerjaan). Contoh Inggris: <i>en-…-en</i> (light → enlighten), <i>be-…-ed</i> (jewel → bejeweled).<br><i>Bagian ini hanya ada judulnya di catatan, contohnya saya tambahkan sendiri.</i>')
+  ]
+});
+
+/* ---------- Latihan Chapter 16 ---------- */
+function afBuild(id){
+  const esc = escapeHtmlIdx, out = [];
+  const shuf = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const uniq = a => a.filter((x,i)=>a.indexOf(x)===i);
+  const tk = s => String(s).replace(/\(.*?\)/g,'').split('/').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const mk = (label,prompt,ask,correct,cands,explain,ban) => {
+    const ct = tk(correct);
+    const bad = shuf(uniq(cands).filter(x=>x!==correct && !tk(x).some(t=>ct.includes(t)) && !(ban && ban(x)))).slice(0,2);
+    const l = shuf([correct].concat(bad));
+    return {kind:'choice',label,prompt,ask,options:l.map((x,i)=>['o'+i,esc(x)]),answer:'o'+l.indexOf(correct),explain};
+  };
+  const CLS = ['Noun (benda)','Noun (orang)','Adjective','Verb','Adverb'];
+  /* kumpulan kata akhiran: [kata, akhiran, kelas] */
+  const sw = [];
+  AF_SUF.forEach(g=>g[2].forEach(r=>r[1].split(',').forEach(w=>sw.push([w.trim(), r[0], g[0]]))));
+  const cnt = {}; sw.forEach(x=>{ const k=x[0].toLowerCase(); (cnt[k]=cnt[k]||{})[x[1]+'|'+x[2]]=1; });
+  const single = sw.filter(x=>Object.keys(cnt[x[0].toLowerCase()]).length===1);
+  if(id==='af-num'){
+    AF_NUM.forEach(r=>{
+      out.push(mk('Prefix Angka (Greek)','<b>'+esc(r[0])+'-</b>','Prefix Greek ini menunjukkan jumlah apa?',r[2],AF_NUM.map(x=>x[2]),r[0]+'- (Greek) = '+r[2]));
+      out.push(mk('Prefix Angka (Latin)','<b>'+esc(r[1])+'-</b>','Prefix Latin ini menunjukkan jumlah apa?',r[2],AF_NUM.map(x=>x[2]),r[1]+'- (Latin) = '+r[2]));
+    });
+  }
+  else if(id==='af-numrev'){
+    AF_NUM.forEach(r=>{
+      out.push(mk('Angka → Prefix Greek','Jumlah: <b>'+esc(r[2])+'</b>','Prefix Greek yang tepat?',r[0],AF_NUM.map(x=>x[0]),r[2]+' = '+r[0]+'- (Greek)'));
+      out.push(mk('Angka → Prefix Latin','Jumlah: <b>'+esc(r[2])+'</b>','Prefix Latin yang tepat?',r[1],AF_NUM.map(x=>x[1]),r[2]+' = '+r[1]+'- (Latin)'));
+    });
+  }
+  else if(id==='af-neg'){
+    AF_NEG.forEach(r=>out.push(mk('Prefix Negative → Arti','<b>'+esc(r[0])+'-</b>','Apa arti prefix ini?',r[1],AF_NEG.map(x=>x[1]),r[0]+'- = '+r[1]+' (contoh: '+r[2]+')')));
+  }
+  else if(id==='af-negpick'){
+    const P = ['un','in','il','im','ir','dis','non','a','anti','counter','mis','mal','de','sub','hypo'];
+    AF_NEGW.forEach(r=>{
+      const rest = r[0].replace(/^non-/,'').slice(r[0].startsWith('non-')?0:r[1].length);
+      out.push(mk('Pilih Prefix Negative','<b>___'+esc(rest)+'</b>','Prefix apa yang tepat? (arti: '+esc(r[2])+')',r[1],P,r[0]+' = '+r[2],x=>r[0].replace(/^non-/,'non').startsWith(x)));
+    });
+  }
+  else if(id==='af-rel'){
+    const P = ['ambi','amphi','pro','co','sub','en','be','trans','ex','neo','extra','retro','inter','intra','para','pre','post','re','tele'];
+    AF_REL.forEach(r=>{
+      const w = r[0].replace(/-/g,'');
+      const rest = w.slice(r[1].length);
+      out.push(mk('Pilih Prefix Relationship','<b>___'+esc(rest)+'</b>','Prefix apa yang tepat? (arti: '+esc(r[2])+')',r[1],P,r[0]+' = '+r[2],x=>w.startsWith(x)));
+    });
+  }
+  else if(id==='af-suf'){
+    const byCls = c => uniq(AF_SUF.filter(g=>g[0]===c).reduce((a,g)=>a.concat(g[2].map(r=>r[0])),[]));
+    shuf(single).slice(0,25).forEach(x=>{
+      const w = x[0].toLowerCase();
+      out.push(mk('Akhiran apa?','<b>'+esc(x[0])+'</b>','Akhiran apa yang dipakai pada kata ini?',x[1],byCls(x[2]),x[0]+' memakai akhiran -'+x[1]+' ('+x[2]+')',c=>tk(c).some(t=>w.endsWith(t))));
+    });
+  }
+  else if(id==='af-sufcls'){
+    const SC = [['dom','Noun (benda)'],['hood','Noun (benda)'],['ment','Noun (benda)'],['ship','Noun (benda)'],['ness','Noun (benda)'],['ity','Noun (benda)'],['ism','Noun (benda)'],['ion / tion','Noun (benda)'],['ure','Noun (benda)'],['or','Noun (orang)'],['ee','Noun (orang)'],['ist','Noun (orang)'],['eer','Noun (orang)'],['ess','Noun (orang)'],['ful','Adjective'],['less','Adjective'],['ous','Adjective'],['able / ible','Adjective'],['ive','Adjective'],['ize / ise','Verb'],['ify / fy','Verb'],['ward(s)','Adverb'],['wise','Adverb']];
+    SC.forEach(r=>out.push(mk('Akhiran → Kelas Kata','<b>-'+esc(r[0])+'</b>','Akhiran ini membentuk kata dengan kelas apa?',r[1],CLS,'-'+r[0]+' membentuk '+r[1])));
+  }
+  else if(id==='af-cls'){
+    const ok = single.filter(x=>!(x[1]==='ing'||x[1]==='ed / en'||(x[1]==='ly'&&x[2]==='Adjective')));
+    shuf(ok).slice(0,25).forEach(x=>out.push(mk('Kelas Kata','<b>'+esc(x[0])+'</b>','Kata ini termasuk kelas kata apa?',x[2],CLS,x[0]+' (akhiran -'+x[1]+') = '+x[2])));
+  }
+  else if(id==='af-sent'){
+    AF_SENT.forEach(r=>{
+      const l = shuf([r[1],r[2],r[3]]);
+      out.push({kind:'choice',label:'Lengkapi Kalimat',prompt:esc(r[0]).replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>'),ask:'Pilih kata yang benar.',options:l.map((x,i)=>['o'+i,esc(x)]),answer:'o'+l.indexOf(r[1]),explain:r[1]+' → '+r[4]});
+    });
+  }
+  return shuf(out);
+}
+const _vbPrBuildBase3 = vbPrBuild;
+vbPrBuild = function(id){ return /^af-/.test(id) ? afBuild(id) : _vbPrBuildBase3(id); };
+VB_PRACTICE_SETS.push(
+ {id:'af-num', icon:'🔢', title:'Prefix Numbers', sub:'Prefix Greek / Latin → angka', n:()=>afBuild('af-num').length},
+ {id:'af-numrev', icon:'🔟', title:'Angka → Prefix', sub:'Pilih prefix Greek / Latin', n:()=>afBuild('af-numrev').length},
+ {id:'af-neg', icon:'🚫', title:'Prefix Negative', sub:'Arti prefix negatif', n:()=>afBuild('af-neg').length},
+ {id:'af-negpick', icon:'✏️', title:'Pilih Prefix Negative', sub:'___happy → un', n:()=>afBuild('af-negpick').length},
+ {id:'af-rel', icon:'🔗', title:'Prefix Relationship', sub:'___worker → co', n:()=>afBuild('af-rel').length},
+ {id:'af-suf', icon:'🔚', title:'Akhiran (Suffix)', sub:'Tebak suffix pada kata', n:()=>afBuild('af-suf').length},
+ {id:'af-sufcls', icon:'🏷️', title:'Suffix → Kelas Kata', sub:'-ness → noun, -ful → adjective', n:()=>afBuild('af-sufcls').length},
+ {id:'af-cls', icon:'🧬', title:'Kelas Kata', sub:'Noun, adjective, verb, adverb', n:()=>afBuild('af-cls').length},
+ {id:'af-sent', icon:'📝', title:'Lengkapi Kalimat', sub:'Pilih kata berimbuhan yang benar', n:()=>AF_SENT.length}
+);
+Object.assign(VB_SET_CH, {'af-num':'vb-ch16','af-numrev':'vb-ch16','af-neg':'vb-ch16','af-negpick':'vb-ch16','af-rel':'vb-ch16','af-suf':'vb-ch16','af-sufcls':'vb-ch16','af-cls':'vb-ch16','af-sent':'vb-ch16'});
+
+
 function vbPrGroupedGrid(){
   const btn = x => `
           <button class="day-btn" data-vbpr="${x.id}" type="button">
