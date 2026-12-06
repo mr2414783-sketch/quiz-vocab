@@ -20636,6 +20636,200 @@ function renderVbResult(){
 
 
 /* ============================================================
+   CHAPTER 16 — AFFIXES: LATIHAN ESAI (tambahan baru; sistem lama tidak diubah)
+   Ketik semua prefix / suffix dari ingatan, lalu dikoreksi:
+   benar, kurang, dan salah. Data diambil dari AF_NUM / AF_NEG / AF_RELT / AF_SUF.
+   ============================================================ */
+const ES_EXTRA = {'ion / tion':['sion'], 'octa':['octo'], 'mili':['milli','mille'], 'deca':['deka'], 'hecto':['hekto'], 'octo':['okto']};
+function esNorm(x){ return String(x).toLowerCase().replace(/[^a-z]/g,''); }
+function esAliases(key){
+  const out = [];
+  String(key).replace(/\s*\+.*$/,'').split('/').forEach(p=>{
+    p = p.trim(); if(!p) return;
+    const m = p.match(/^([a-z]+)\(([a-z]+)\)$/i);
+    if(m){ out.push(esNorm(m[1]), esNorm(m[1]+m[2])); } else out.push(esNorm(p));
+  });
+  (ES_EXTRA[String(key).trim()]||[]).forEach(a=>out.push(a));
+  return out.filter((x,i)=>x && out.indexOf(x)===i);
+}
+function esLabel(key, pre){
+  const parts = String(key).replace(/\s*\+.*$/,'').split('/').map(x=>x.trim()).filter(Boolean);
+  return parts.map(p=> pre ? p+'-' : '-'+p).join(' / ');
+}
+function esSufItems(idxs){
+  const out = [];
+  idxs.forEach(i=>{ const g = AF_SUF[i]; g[2].forEach(r=> out.push({label:esLabel(r[0],false), al:esAliases(r[0]), info:r[1]})); });
+  return out;
+}
+const ES_SETS = [
+ {id:'es-grk', grp:'Prefixes', icon:'🇬🇷', title:'Numbers — Greek', sub:'mono, di, tri, ...', ask:'Sebutkan SEMUA prefix angka <b>Greek</b> (1, 2, 3 ... sampai 100, 1000, ½, banyak).',
+  items:()=>AF_NUM.map(r=>({label:r[0]+'-', al:esAliases(r[0]), info:'= '+r[2]}))},
+ {id:'es-lat', grp:'Prefixes', icon:'🏛️', title:'Numbers — Latin', sub:'uni, di/duo, tri, ...', ask:'Sebutkan SEMUA prefix angka <b>Latin</b> (1, 2, 3 ... sampai 100, 1000, ½, banyak).',
+  items:()=>AF_NUM.map(r=>({label:esLabel(r[1],true), al:esAliases(r[1]), info:'= '+r[2]}))},
+ {id:'es-neg', grp:'Prefixes', icon:'🚫', title:'Negative', sub:'un, in, il, im, ir, dis, ...', ask:'Sebutkan SEMUA prefix <b>Negative</b>.',
+  items:()=>AF_NEG.map(r=>({label:esLabel(r[0],true), al:esAliases(r[0]), info:r[1]+' · '+r[2]}))},
+ {id:'es-rel', grp:'Prefixes', icon:'🔗', title:'Relationship', sub:'ambi, amphi, pro, co, ...', ask:'Sebutkan SEMUA prefix <b>Relationship</b> (hubungan, posisi, waktu).',
+  items:()=>{ const o=[]; AF_RELT.forEach(r=>{ String(r[0]).replace(/\s*\+.*$/,'').split('/').map(x=>x.trim()).forEach(p=> o.push({label:p+'-', al:esAliases(p), info:r[1]})); }); return o; }},
+ {id:'es-nt', grp:'Suffixes', icon:'📦', title:'Noun (Things) — semua', sub:'dari Verbs/Nouns + Adjectives', ask:'Sebutkan SEMUA suffix pembentuk <b>Noun (benda)</b>, baik dari Verbs/Nouns maupun dari Adjectives.', items:()=>esSufItems([0,1])},
+ {id:'es-nt1', grp:'Suffixes', icon:'📦', title:'Noun Things ← Verbs/Nouns', sub:'age, al, dom, hood, ...', ask:'Sebutkan SEMUA suffix <b>Noun (benda)</b> yang dibentuk dari <b>Verbs / Nouns +</b>.', items:()=>esSufItems([0])},
+ {id:'es-nt2', grp:'Suffixes', icon:'📦', title:'Noun Things ← Adjectives', sub:'cy/acy, ance/ence, ity, ness, ...', ask:'Sebutkan SEMUA suffix <b>Noun (benda)</b> yang dibentuk dari <b>Adjectives +</b>.', items:()=>esSufItems([1])},
+ {id:'es-np', grp:'Suffixes', icon:'🧑', title:'Noun (Person) — semua', sub:'dari Verbs + Nouns', ask:'Sebutkan SEMUA suffix pembentuk <b>Noun (orang)</b>, baik dari Verbs maupun dari Nouns.', items:()=>esSufItems([2,3])},
+ {id:'es-np1', grp:'Suffixes', icon:'🧑', title:'Noun Person ← Verbs', sub:'or, ee, er, ess, ant/ent', ask:'Sebutkan SEMUA suffix <b>Noun (orang)</b> yang dibentuk dari <b>Verbs +</b>.', items:()=>esSufItems([2])},
+ {id:'es-np2', grp:'Suffixes', icon:'🧑', title:'Noun Person ← Nouns', sub:'ist, ian, ish/ese, eer', ask:'Sebutkan SEMUA suffix <b>Noun (orang)</b> yang dibentuk dari <b>Nouns +</b>.', items:()=>esSufItems([3])},
+ {id:'es-adj', grp:'Suffixes', icon:'🎨', title:'Adjective — semua', sub:'dari Nouns + Verbs', ask:'Sebutkan SEMUA suffix pembentuk <b>Adjective</b>, baik dari Nouns maupun dari Verbs.', items:()=>esSufItems([4,5])},
+ {id:'es-adj1', grp:'Suffixes', icon:'🎨', title:'Adjective ← Nouns', sub:'al, ary, ful, ic, ish, ...', ask:'Sebutkan SEMUA suffix <b>Adjective</b> yang dibentuk dari <b>Nouns +</b>.', items:()=>esSufItems([4])},
+ {id:'es-adj2', grp:'Suffixes', icon:'🎨', title:'Adjective ← Verbs', sub:'able/ible, ant/ent, ed/en, ...', ask:'Sebutkan SEMUA suffix <b>Adjective</b> yang dibentuk dari <b>Verbs +</b>.', items:()=>esSufItems([5])},
+ {id:'es-verb', grp:'Suffixes', icon:'⚙️', title:'Verb', sub:'ate, fy/ify, en, ise/ize', ask:'Sebutkan SEMUA suffix pembentuk <b>Verb</b>.', items:()=>esSufItems([6])},
+ {id:'es-adv', grp:'Suffixes', icon:'🏃', title:'Adverb', sub:'ly, ward(s), wise', ask:'Sebutkan SEMUA suffix pembentuk <b>Adverb</b>.', items:()=>esSufItems([7])}
+];
+function esBestGet(){ try{ return JSON.parse(localStorage.getItem('vbEssayBest')||'{}'); }catch(e){ return {}; } }
+function esBestSet(id, pct){ try{ const b=esBestGet(); if(!(b[id]>=pct)){ b[id]=pct; localStorage.setItem('vbEssayBest', JSON.stringify(b)); } }catch(e){} }
+function esTokens(text){
+  const toks = [];
+  String(text||'').split(/[\n,;]+/).forEach(line=>{
+    let key = line.split(/\s*(?:=|:|->|→|=>|–|—)\s*/)[0];
+    key.split(/[\s\/]+/).forEach(w=>{ const n = esNorm(w); if(n && toks.indexOf(n)<0) toks.push(n); });
+  });
+  return toks;
+}
+function esLev(a,b){
+  const m=a.length, n=b.length, d=[]; for(let i=0;i<=m;i++){ d[i]=[i]; } for(let j=1;j<=n;j++) d[0][j]=j;
+  for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[m][n];
+}
+function esGrade(items, text){
+  const toks = esTokens(text), allAl = [];
+  items.forEach(it=>it.al.forEach(a=>allAl.push(a)));
+  const got = [], miss = [];
+  items.forEach(it=> (it.al.some(a=>toks.indexOf(a)>-1) ? got : miss).push(it));
+  const wrong = toks.filter(t=> allAl.indexOf(t)<0).map(t=>{
+    let guess = null;
+    if(t.length>=3){ items.forEach(it=>{ if(guess) return; if(it.al.some(a=> a.length>=3 && esLev(a,t)===1)) guess = it.label; }); }
+    return {t, guess};
+  });
+  return {got, miss, wrong, total:items.length};
+}
+let esState = null;
+function esInjectStyle(){
+  if(document.getElementById('vbEsStyle')) return;
+  const st = document.createElement('style'); st.id = 'vbEsStyle';
+  st.textContent = `.es-chip{display:inline-block;margin:3px 4px 3px 0;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.3;}
+.es-ok{background:#dcfce7;color:#14532d;border:1.5px solid #16a34a;}
+.es-miss{background:#fee2e2;color:#7f1d1d;border:1.5px solid #dc2626;}
+.es-bad{background:#ffedd5;color:#7c2d12;border:1.5px solid #f97316;}
+.es-box{padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;}
+.es-info{display:block;font-weight:500;font-size:11px;opacity:.8;}`;
+  document.head.appendChild(st);
+}
+function renderVbEssayMenu(){
+  clearTimer(); esInjectStyle();
+  statusVal.textContent = "LATIHAN ESAI";
+  setPresenceStatus('idle');
+  setPresenceMode('Latihan Esai Affixes (menu)');
+  const best = esBestGet();
+  const btn = x => `
+        <button class="day-btn" data-esid="${x.id}" type="button">
+          <div class="dnum">${x.icon} ${x.items().length} ITEM${best[x.id]!=null?' · 🏆 '+best[x.id]+'%':''}</div>
+          <div class="dtitle">${x.title}<br><span style="font-size:10.5px;font-weight:600;opacity:.75;">${x.sub}</span></div>
+        </button>`;
+  const grp = g => `<div style="margin:16px 0 6px;"><b style="font-size:13.5px;color:var(--ink);">${g==='Prefixes'?'⬅️ Prefixes (awalan)':'➡️ Suffixes (akhiran)'}</b></div><div class="day-grid">${ES_SETS.filter(x=>x.grp===g).map(btn).join('')}</div>`;
+  card.innerHTML = `
+    <div class="center-stack" style="align-items:stretch;">
+      <div class="section-tag" style="background:#f59e0b;color:#fff;">✍️ LATIHAN ESAI</div>
+      <h1 class="intro-title" style="font-size:19px;">Esai Affixes</h1>
+      <p class="intro-desc" style="font-size:12px;">Pilih topik, lalu ketik semua prefix / suffix yang kamu ingat (pisahkan dengan koma, spasi, atau baris baru). Setelah itu dikoreksi: mana yang benar, kurang, dan salah.</p>
+      ${grp('Prefixes')}${grp('Suffixes')}
+      <button class="btn ghost" id="esMenuBack" style="margin-top:14px;">← Menu Latihan</button>
+    </div>`;
+  document.getElementById('esMenuBack').onclick = ()=> renderVbPracticeMenu();
+  document.querySelectorAll('[data-esid]').forEach(b=> b.onclick = ()=> renderVbEssayInput(b.dataset.esid, ''));
+}
+function renderVbEssayInput(id, prev){
+  clearTimer(); esInjectStyle();
+  const set = ES_SETS.find(x=>x.id===id); if(!set){ renderVbEssayMenu(); return; }
+  const items = set.items();
+  esState = {id, set, items};
+  statusVal.textContent = "LATIHAN ESAI";
+  setPresenceStatus('idle');
+  setPresenceMode('Latihan Esai Affixes: ' + set.title);
+  card.innerHTML = `
+    <div class="center-stack" style="align-items:stretch;">
+      <div class="section-tag" style="background:#f59e0b;color:#fff;">✍️ ${set.grp.toUpperCase()} · ${escapeHtmlIdx(set.title)}</div>
+      <h1 class="intro-title" style="font-size:16px;line-height:1.5;">${set.ask}</h1>
+      <p class="intro-desc" style="font-size:12px;">Ada <b>${items.length}</b> item. Contoh cara ketik: <i>${set.grp==='Prefixes'?'un, in, il, ...':'age, al, dom, ...'}</i> (tanda "-" boleh dipakai atau tidak).</p>
+      <textarea id="esAns" rows="8" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ketik semua jawabanmu di sini..." style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);font-size:15px;box-sizing:border-box;font-family:inherit;resize:vertical;"></textarea>
+      <div id="esCount" style="font-size:12px;opacity:.7;margin-top:4px;text-align:right;">0 / ${items.length} terjawab</div>
+      <button class="btn" id="esCheck" style="margin-top:8px;">✅ Koreksi Jawaban</button>
+      <button class="btn ghost" id="esGiveUp" style="margin-top:8px;">👀 Lihat Kunci Jawaban</button>
+      <button class="btn ghost" id="esBackMenu" style="margin-top:8px;">← Menu Esai</button>
+    </div>`;
+  const ta = document.getElementById('esAns'); ta.value = prev || '';
+  const upd = ()=>{ const g = esGrade(items, ta.value); document.getElementById('esCount').textContent = g.got.length + ' / ' + items.length + ' terjawab' + (g.wrong.length ? ' · ' + g.wrong.length + ' tidak dikenal' : ''); };
+  ta.oninput = upd; upd();
+  document.getElementById('esCheck').onclick = ()=>{ if(!ta.value.trim()){ ta.focus(); return; } renderVbEssayResult(ta.value, false); };
+  document.getElementById('esGiveUp').onclick = ()=> renderVbEssayResult(ta.value, true);
+  document.getElementById('esBackMenu').onclick = ()=> renderVbEssayMenu();
+}
+function renderVbEssayResult(text, giveUp){
+  clearTimer(); esInjectStyle();
+  const st = esState; if(!st){ renderVbEssayMenu(); return; }
+  const g = esGrade(st.items, text), pct = Math.round(g.got.length / g.total * 100);
+  if(!giveUp) esBestSet(st.id, pct);
+  statusVal.textContent = "HASIL ESAI";
+  setPresenceMode('Hasil Esai Affixes: ' + st.set.title);
+  const chip = (cls, it) => `<span class="es-chip ${cls}">${escapeHtmlIdx(it.label)}${it.info?`<span class="es-info">${escapeHtmlIdx(it.info)}</span>`:''}</span>`;
+  const msg = pct===100 && !g.wrong.length ? 'Sempurna! Semua benar, tidak ada yang salah. 🔥' : pct>=80 ? 'Hampir lengkap, tinggal beberapa lagi.' : pct>=50 ? 'Lumayan, ulangi bagian yang masih kurang.' : 'Ayo coba lagi, pelan-pelan pasti hafal.';
+  card.innerHTML = `
+    <div class="center-stack" style="align-items:stretch;">
+      <div class="section-tag" style="background:#f59e0b;color:#fff;">📝 HASIL · ${escapeHtmlIdx(st.set.title)}</div>
+      <h1 class="intro-title" style="font-size:22px;">${g.got.length} / ${g.total} benar (${pct}%)</h1>
+      <p class="intro-desc" style="font-size:12.5px;">${giveUp?'Ini kunci jawabannya. Pelajari dulu, lalu coba lagi.':msg}</p>
+      <div style="width:100%;display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow-y:auto;padding-right:2px;">
+        ${g.got.length?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">✅ Benar (${g.got.length})</div>${g.got.map(it=>chip('es-ok',it)).join('')}</div>`:''}
+        ${g.miss.length?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">❌ ${giveUp?'Kunci jawaban':'Kurang / belum disebut'} (${g.miss.length})</div>${g.miss.map(it=>chip('es-miss',it)).join('')}</div>`:''}
+        ${(!giveUp && g.wrong.length)?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">⚠️ Salah / tidak ada di daftar (${g.wrong.length})</div>${g.wrong.map(w=>`<span class="es-chip es-bad">${escapeHtmlIdx(w.t)}${w.guess?`<span class="es-info">mungkin maksudnya ${escapeHtmlIdx(w.guess)}</span>`:''}</span>`).join('')}</div>`:''}
+      </div>
+      <button class="btn" id="esFix" style="margin-top:12px;">✏️ Perbaiki Jawaban</button>
+      <button class="btn ghost" id="esRetry" style="margin-top:8px;">🔄 Ulang dari Kosong</button>
+      <button class="btn ghost" id="esResMenu" style="margin-top:8px;">← Menu Esai</button>
+    </div>`;
+  document.getElementById('esFix').onclick = ()=> renderVbEssayInput(st.id, text);
+  document.getElementById('esRetry').onclick = ()=> renderVbEssayInput(st.id, '');
+  document.getElementById('esResMenu').onclick = ()=> renderVbEssayMenu();
+}
+/* tombol masuk: ditempel ke menu latihan lama tanpa mengubah isinya */
+(function(){
+  const _menu = renderVbPracticeMenu;
+  renderVbPracticeMenu = function(){
+    _menu.apply(this, arguments);
+    const back = document.getElementById('vbPrBackBtn');
+    if(back && !document.getElementById('esOpenBtn')){
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.id = 'esOpenBtn';
+      b.style.cssText = 'margin-top:14px;background:#7c3aed;border-color:#7c3aed;color:#fff;';
+      b.textContent = '✍️ Latihan Esai Affixes (ketik sendiri)';
+      b.onclick = ()=> renderVbEssayMenu();
+      back.parentNode.insertBefore(b, back);
+    }
+  };
+  const _detail = renderVocabBuildingDetail;
+  renderVocabBuildingDetail = function(chapterId){
+    _detail.apply(this, arguments);
+    if(chapterId === 'vb-ch16'){
+      const back = document.getElementById('vbDetailBackBtn');
+      if(back && !document.getElementById('esOpenBtn2')){
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn'; b.id = 'esOpenBtn2';
+        b.style.cssText = 'margin-top:14px;background:#7c3aed;border-color:#7c3aed;color:#fff;';
+        b.textContent = '✍️ Latihan Esai Affixes';
+        b.onclick = ()=> renderVbEssayMenu();
+        back.parentNode.insertBefore(b, back);
+      }
+    }
+  };
+})();
+
+/* ============================================================
    MODE LAINNYA — PERBANDINGAN LEVEL VOCAB
    Kata yang artinya mirip tapi beda level CEFR (A1–C2). Semua kata
    diambil dari kosakata yang sudah ada (otherVocabRaw). Mau nambah
