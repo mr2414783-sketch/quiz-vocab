@@ -20663,9 +20663,9 @@ function esSufItems(idxs){
 }
 const ES_SETS = [
  {id:'es-grk', grp:'Prefixes', icon:'🇬🇷', title:'Numbers — Greek', sub:'mono, di, tri, ...', ask:'Sebutkan SEMUA prefix angka <b>Greek</b> (1, 2, 3 ... sampai 100, 1000, ½, banyak).',
-  items:()=>AF_NUM.map(r=>({label:r[0]+'-', al:esAliases(r[0]), info:'= '+r[2]}))},
+  keyed:true, items:()=>AF_NUM.map(r=>({label:r[0]+'-', al:esAliases(r[0]), clue:r[2].replace(/ \(.*\)/,''), info:'= '+r[2]}))},
  {id:'es-lat', grp:'Prefixes', icon:'🏛️', title:'Numbers — Latin', sub:'uni, di/duo, tri, ...', ask:'Sebutkan SEMUA prefix angka <b>Latin</b> (1, 2, 3 ... sampai 100, 1000, ½, banyak).',
-  items:()=>AF_NUM.map(r=>({label:esLabel(r[1],true), al:esAliases(r[1]), info:'= '+r[2]}))},
+  keyed:true, items:()=>AF_NUM.map(r=>({label:esLabel(r[1],true), al:esAliases(r[1]), clue:r[2].replace(/ \(.*\)/,''), info:'= '+r[2]}))},
  {id:'es-neg', grp:'Prefixes', icon:'🚫', title:'Negative', sub:'un, in, il, im, ir, dis, ...', ask:'Sebutkan SEMUA prefix <b>Negative</b>.',
   items:()=>AF_NEG.map(r=>({label:esLabel(r[0],true), al:esAliases(r[0]), info:r[1]+' · '+r[2]}))},
  {id:'es-rel', grp:'Prefixes', icon:'🔗', title:'Relationship', sub:'ambi, amphi, pro, co, ...', ask:'Sebutkan SEMUA prefix <b>Relationship</b> (hubungan, posisi, waktu).',
@@ -20743,6 +20743,15 @@ function renderVbEssayMenu(){
   document.getElementById('esMenuBack').onclick = ()=> renderVbPracticeMenu();
   document.querySelectorAll('[data-esid]').forEach(b=> b.onclick = ()=> renderVbEssayInput(b.dataset.esid, ''));
 }
+function esGradeKeyed(items, vals){
+  const rows = items.map((it,i)=>{
+    const toks = esTokens(vals[i]||'');
+    const blank = !toks.length;
+    const ok = !blank && it.al.some(a=>toks.indexOf(a)>-1);
+    return {it, val:(vals[i]||'').trim(), blank, ok};
+  });
+  return {rows, okN: rows.filter(r=>r.ok).length, total: items.length};
+}
 function renderVbEssayInput(id, prev){
   clearTimer(); esInjectStyle();
   const set = ES_SETS.find(x=>x.id===id); if(!set){ renderVbEssayMenu(); return; }
@@ -20751,43 +20760,65 @@ function renderVbEssayInput(id, prev){
   statusVal.textContent = "LATIHAN ESAI";
   setPresenceStatus('idle');
   setPresenceMode('Latihan Esai Affixes: ' + set.title);
+  const pv = String(prev||'').split('\n');
+  const rowsHtml = items.map((it,i)=>`
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="min-width:${set.keyed?'64px':'34px'};padding:8px 6px;border-radius:10px;background:#fef3c7;border:1.5px solid #f59e0b;color:#78350f;font-weight:900;font-size:${set.keyed?'13px':'14px'};text-align:center;box-sizing:border-box;">${set.keyed?escapeHtmlIdx(it.clue):(i+1)}</div>
+          <input class="es-in" data-i="${i}" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="${set.keyed?'prefix untuk '+escapeHtmlIdx(it.clue)+'...':'jawaban '+(i+1)+'...'}" value="${escapeHtmlIdx(pv[i]||'')}" style="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);font-size:15px;box-sizing:border-box;">
+        </div>`).join('');
   card.innerHTML = `
     <div class="center-stack" style="align-items:stretch;">
       <div class="section-tag" style="background:#f59e0b;color:#fff;">✍️ ${set.grp.toUpperCase()} · ${escapeHtmlIdx(set.title)}</div>
       <h1 class="intro-title" style="font-size:16px;line-height:1.5;">${set.ask}</h1>
-      <p class="intro-desc" style="font-size:12px;">Ada <b>${items.length}</b> item. Contoh cara ketik: <i>${set.grp==='Prefixes'?'un, in, il, ...':'age, al, dom, ...'}</i> (tanda "-" boleh dipakai atau tidak).</p>
-      <textarea id="esAns" rows="8" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ketik semua jawabanmu di sini..." style="width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1.5px solid var(--line);font-size:15px;box-sizing:border-box;font-family:inherit;resize:vertical;"></textarea>
-      <div id="esCount" style="font-size:12px;opacity:.7;margin-top:4px;text-align:right;">0 / ${items.length} terjawab</div>
+      <p class="intro-desc" style="font-size:12px;">${set.keyed?'Isi kolom sesuai angka di sampingnya (1 = apa, 2 = apa, dst).':'Ada <b>'+items.length+'</b> kolom. Isi satu jawaban per kolom, urutan bebas.'} Tanda "-" boleh dipakai atau tidak.</p>
+      <div id="esRows" style="display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:2px 2px 2px 0;">${rowsHtml}</div>
+      <div id="esCount" style="font-size:12px;opacity:.7;margin-top:6px;text-align:right;">0 / ${items.length} terisi</div>
       <button class="btn" id="esCheck" style="margin-top:8px;">✅ Koreksi Jawaban</button>
       <button class="btn ghost" id="esGiveUp" style="margin-top:8px;">👀 Lihat Kunci Jawaban</button>
       <button class="btn ghost" id="esBackMenu" style="margin-top:8px;">← Menu Esai</button>
     </div>`;
-  const ta = document.getElementById('esAns'); ta.value = prev || '';
-  const upd = ()=>{ const g = esGrade(items, ta.value); document.getElementById('esCount').textContent = g.got.length + ' / ' + items.length + ' terjawab' + (g.wrong.length ? ' · ' + g.wrong.length + ' tidak dikenal' : ''); };
-  ta.oninput = upd; upd();
-  document.getElementById('esCheck').onclick = ()=>{ if(!ta.value.trim()){ ta.focus(); return; } renderVbEssayResult(ta.value, false); };
-  document.getElementById('esGiveUp').onclick = ()=> renderVbEssayResult(ta.value, true);
+  const ins = Array.from(document.querySelectorAll('.es-in'));
+  const vals = ()=> ins.map(x=>x.value);
+  const upd = ()=>{ document.getElementById('esCount').textContent = ins.filter(x=>x.value.trim()).length + ' / ' + items.length + ' terisi'; };
+  ins.forEach((inp,i)=>{
+    inp.oninput = upd;
+    inp.onkeydown = e=>{ if(e.key==='Enter'){ e.preventDefault(); if(ins[i+1]) ins[i+1].focus(); else inp.blur(); } };
+  });
+  upd();
+  document.getElementById('esCheck').onclick = ()=>{ if(!ins.some(x=>x.value.trim())){ ins[0].focus(); return; } renderVbEssayResult(vals().join('\n'), false); };
+  document.getElementById('esGiveUp').onclick = ()=> renderVbEssayResult(vals().join('\n'), true);
   document.getElementById('esBackMenu').onclick = ()=> renderVbEssayMenu();
 }
 function renderVbEssayResult(text, giveUp){
   clearTimer(); esInjectStyle();
   const st = esState; if(!st){ renderVbEssayMenu(); return; }
-  const g = esGrade(st.items, text), pct = Math.round(g.got.length / g.total * 100);
-  if(!giveUp) esBestSet(st.id, pct);
   statusVal.textContent = "HASIL ESAI";
   setPresenceMode('Hasil Esai Affixes: ' + st.set.title);
   const chip = (cls, it) => `<span class="es-chip ${cls}">${escapeHtmlIdx(it.label)}${it.info?`<span class="es-info">${escapeHtmlIdx(it.info)}</span>`:''}</span>`;
-  const msg = pct===100 && !g.wrong.length ? 'Sempurna! Semua benar, tidak ada yang salah. 🔥' : pct>=80 ? 'Hampir lengkap, tinggal beberapa lagi.' : pct>=50 ? 'Lumayan, ulangi bagian yang masih kurang.' : 'Ayo coba lagi, pelan-pelan pasti hafal.';
+  let pct, scoreN, total, body;
+  if(st.set.keyed){
+    const g = esGradeKeyed(st.items, String(text).split('\n'));
+    scoreN = g.okN; total = g.total; pct = Math.round(scoreN/total*100);
+    body = `<div class="es-box" style="display:flex;flex-direction:column;gap:6px;">${g.rows.map(r=>{
+      const cls = r.ok?'es-ok':(r.blank?'es-miss':'es-bad');
+      const mine = r.ok ? '' : (r.blank ? '<i>kosong</i>' : escapeHtmlIdx(r.val));
+      return `<div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="min-width:58px;font-weight:900;text-align:center;padding:4px 4px;border-radius:8px;background:#fef3c7;border:1.5px solid #f59e0b;color:#78350f;box-sizing:border-box;">${escapeHtmlIdx(r.it.clue)}</span><span class="es-chip ${cls}" style="margin:0;">${r.ok?'✅':'❌'} ${escapeHtmlIdx(r.it.label)}</span>${r.ok?'':`<span style="opacity:.75;font-size:12px;">${giveUp?'':'jawabanmu: '+mine}</span>`}</div>`;
+    }).join('')}</div>`;
+  } else {
+    const g = esGrade(st.items, text);
+    scoreN = g.got.length; total = g.total; pct = Math.round(scoreN/total*100);
+    body = `${g.got.length?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">✅ Benar (${g.got.length})</div>${g.got.map(it=>chip('es-ok',it)).join('')}</div>`:''}
+        ${g.miss.length?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">❌ ${giveUp?'Kunci jawaban':'Kurang / belum disebut'} (${g.miss.length})</div>${g.miss.map(it=>chip('es-miss',it)).join('')}</div>`:''}
+        ${(!giveUp && g.wrong.length)?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">⚠️ Salah / tidak ada di daftar (${g.wrong.length})</div>${g.wrong.map(w=>`<span class="es-chip es-bad">${escapeHtmlIdx(w.t)}${w.guess?`<span class="es-info">mungkin maksudnya ${escapeHtmlIdx(w.guess)}</span>`:''}</span>`).join('')}</div>`:''}`;
+  }
+  if(!giveUp) esBestSet(st.id, pct);
+  const msg = pct===100 ? 'Sempurna! Semua benar. 🔥' : pct>=80 ? 'Hampir lengkap, tinggal beberapa lagi.' : pct>=50 ? 'Lumayan, ulangi bagian yang masih kurang.' : 'Ayo coba lagi, pelan-pelan pasti hafal.';
   card.innerHTML = `
     <div class="center-stack" style="align-items:stretch;">
       <div class="section-tag" style="background:#f59e0b;color:#fff;">📝 HASIL · ${escapeHtmlIdx(st.set.title)}</div>
-      <h1 class="intro-title" style="font-size:22px;">${g.got.length} / ${g.total} benar (${pct}%)</h1>
+      <h1 class="intro-title" style="font-size:22px;">${scoreN} / ${total} benar (${pct}%)</h1>
       <p class="intro-desc" style="font-size:12.5px;">${giveUp?'Ini kunci jawabannya. Pelajari dulu, lalu coba lagi.':msg}</p>
-      <div style="width:100%;display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow-y:auto;padding-right:2px;">
-        ${g.got.length?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">✅ Benar (${g.got.length})</div>${g.got.map(it=>chip('es-ok',it)).join('')}</div>`:''}
-        ${g.miss.length?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">❌ ${giveUp?'Kunci jawaban':'Kurang / belum disebut'} (${g.miss.length})</div>${g.miss.map(it=>chip('es-miss',it)).join('')}</div>`:''}
-        ${(!giveUp && g.wrong.length)?`<div class="es-box"><div style="font-weight:800;font-size:13px;margin-bottom:4px;">⚠️ Salah / tidak ada di daftar (${g.wrong.length})</div>${g.wrong.map(w=>`<span class="es-chip es-bad">${escapeHtmlIdx(w.t)}${w.guess?`<span class="es-info">mungkin maksudnya ${escapeHtmlIdx(w.guess)}</span>`:''}</span>`).join('')}</div>`:''}
-      </div>
+      <div style="width:100%;display:flex;flex-direction:column;gap:10px;max-height:56vh;overflow-y:auto;padding-right:2px;">${body}</div>
       <button class="btn" id="esFix" style="margin-top:12px;">✏️ Perbaiki Jawaban</button>
       <button class="btn ghost" id="esRetry" style="margin-top:8px;">🔄 Ulang dari Kosong</button>
       <button class="btn ghost" id="esResMenu" style="margin-top:8px;">← Menu Esai</button>
