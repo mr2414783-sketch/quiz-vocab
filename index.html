@@ -20349,14 +20349,11 @@ const AF_RELT = [['ambi','ambiguous'],['amphi','amphibian, amphitheater'],['pro'
 const AF_REL = [['ambiguous','ambi','bermakna ganda'],['amphibian','amphi','amfibi'],['amphitheater','amphi','teater berbentuk bundar'],['proactive','pro','proaktif'],['prodemocracy','pro','pro-demokrasi'],['cooperation','co','kerja sama'],['coworker','co','rekan kerja'],['subdistrict','sub','subdistrik / kecamatan'],['subchapter','sub','subbab'],['enlarge','en','memperbesar'],['enhance','en','meningkatkan'],['befriend','be','berteman dengan'],['transportation','trans','transportasi'],['transmigration','trans','transmigrasi'],['ex-wife','ex','mantan istri'],['ex-president','ex','mantan presiden'],['neocolonialism','neo','neokolonialisme'],['extracurricular','extra','ekstrakurikuler'],['extraterrestrial','extra','makhluk luar bumi'],['retrospective','retro','melihat ke masa lalu'],['international','inter','antarbangsa'],['intraschool','intra','di dalam sekolah'],['paranormal','para','di luar nalar'],['paramedic','para','tenaga medis pendamping'],['prediction','pre','ramalan / prediksi'],['pre-order','pre','pesan di muka'],['post-colonialism','post','pascakolonialisme'],['recovery','re','pemulihan'],['research','re','penelitian'],['telephone','tele','telepon'],['telescope','tele','teleskop']];
 /* [kelas, judul, [[akhiran, 'contoh, contoh'], ...]] */
 const AF_SUF = [
- ['Noun (benda)','Verbs / Nouns +',[['age','usage, shortage, percentage, coverage'],['al','arrival, betrayal, portrayal'],['dom','kingdom, wisdom, freedom, boredom'],['ery / ory','delivery, stationery, laboratory'],['hood','childhood, neighborhood, manhood, brotherhood, sisterhood, motherhood, fatherhood'],['ing','cooking, swimming, singing'],['ion / tion','station, information, administration'],['ism','nationalism, tourism, socialism'],['ment','engagement, agreement, entertainment'],['ship','relationship, friendship, scholarship'],['ure','structure, adventure, venture, feature']]],
- ['Noun (benda)','Adjectives +',[['cy / acy','agency, emergency, legacy'],['ance / ence','entrance, difference, performance, diligence'],['ish / ese','British, Japanese, Chinese'],['ity','quality, quantity, personality, activity'],['ness','illness, fitness, sadness, happiness'],['y / ty','honesty, cruelty']]],
- ['Noun (orang)','Verbs +',[['or','actor, corruptor, director, moderator'],['ee','employee, interviewee, awardee'],['er','user, employer, player, interviewer'],['ess','actress, waitress, princess'],['ant / ent','student, resident, president, applicant, accountant']]],
- ['Noun (orang)','Nouns +',[['ist','specialist, scientist, vocalist'],['ian','Indonesian, Australian'],['ish / ese','Japanese, Sundanese, Polish, Swedish'],['eer','engineer, pioneer, puppeteer']]],
- ['Adjective','Nouns +',[['al','tropical, medical, magical, critical'],['ary','complimentary, dietary, cautionary'],['ful','beautiful, wonderful, cheerful, colorful, hopeful'],['ic','fantastic, heroic, iconic, energic'],['ish','British, Spanish, Polish'],['less','stainless, homeless, cashless'],['ly','daily, weekly, monthly'],['ous','delicious, dangerous, famous'],['y','sandy, rocky, rainy']]],
- ['Adjective','Verbs +',[['able / ible','capable, available, usable'],['ant / ent','different, dependent, important'],['ed / en','tired, crowded, eaten, fallen'],['ing','amazing, crying, trying'],['ive','active, negative, positive']]],
- ['Verb','Akhiran pembentuk verb',[['ate','create, impersonate, generate'],['fy / ify','satisfy, identify'],['en','deepen, strengthen, widen'],['ise / ize','personalize, rationalize, socialize']]],
- ['Adverb','Adjective +',[['ly','beautifully, hopefully, slowly'],['ward(s)','backwards, eastwards'],['wise','clockwise, flavorwise']]]
+ ['Noun (benda)','Noun (Thing) Endings',[['ism','nationalism, tourism, socialism'],['ment','engagement, agreement, entertainment'],['ance / ence','entrance, difference, performance, diligence'],['ty','quality, quantity, personality, cruelty'],['ness','illness, fitness, sadness, happiness'],['age','usage, shortage, percentage, coverage'],['ion','station, information, administration'],['ship','relationship, friendship, scholarship']]],
+ ['Noun (orang)','Noun (Person) Endings',[['er','user, employer, player, interviewer'],['or','actor, director, moderator, corruptor'],['ist','specialist, scientist, vocalist'],['cian','musician, technician, politician']]],
+ ['Adjective','Adjective Endings',[['ent','different, dependent, excellent'],['ant','important, brilliant, significant'],['ful','beautiful, wonderful, cheerful, colorful, hopeful'],['ic','fantastic, heroic, iconic'],['less','stainless, homeless, cashless'],['ive','active, negative, positive'],['ous','delicious, dangerous, famous'],['al','tropical, medical, magical, critical'],['able','capable, available, usable'],['ible','possible, flexible, visible']]],
+ ['Verb','Verb Endings',[['en','deepen, strengthen, widen'],['ate','create, impersonate, generate'],['ize','personalize, rationalize, socialize'],['ify','identify, simplify, beautify']]],
+ ['Adverb','Adverb Endings',[['ly','beautifully, hopefully, slowly']]]
 ];
 /* [kalimat, benar, salah1, salah2, penjelasan] */
 const AF_SENT = [
@@ -20370,16 +20367,12 @@ const AF_SENT = [
  ['We join an ___ activity after school, like basketball.','extracurricular','precurricular','subcurricular','extra- + curricular = extracurricular.'],
  ['She is my ___. We broke up last year.','ex-girlfriend','pre-girlfriend','re-girlfriend','ex- = mantan: ex-girlfriend.'],
  ['The ___ asked the candidate five questions.','interviewer','interviewee','interviewing','-er = orang yang melakukan: interviewer (pewawancara).'],
- ['The ___ answered every question confidently.','interviewee','interviewer','interviewor','-ee = orang yang dikenai: interviewee (yang diwawancarai).'],
  ['The doctor is a ___ in children\'s health.','specialist','specialor','specialeer','-ist + noun: specialist.'],
- ['The ___ designed the bridge.','engineer','engineist','engineian','-eer: engineer.'],
  ['Our ___ has lasted since high school.','friendship','friendhood','friendment','-ship: friendship.'],
- ['He enjoys being a father. He loves ___.','fatherhood','fatherdom','fatherment','-hood: fatherhood.'],
  ['It was a ___ trip with beautiful views.','wonderful','wonderly','wonderic','wonder + -ful = wonderful.'],
  ['The ___ man has no place to live.','homeless','homeful','homeous','-less = tanpa: homeless.'],
  ['The food at that restaurant is ___.','delicious','deliciful','deliciic','-ous: delicious.'],
  ['The traffic moved ___ because of the rain.','slowly','slowward','slowwise','adjective + -ly = adverb: slowly.'],
- ['Turn the key ___.','clockwise','clockward','clockly','-wise: clockwise.'],
  ['She is a ___ person who always sees the good side.','positive','positant','positable','-ive: positive.'],
  ['This app is ___ in all countries.','available','availant','availive','-able / -ible: available.'],
  ['Exercise can ___ your muscles.','strengthen','strengthate','strengthify','-en membentuk verb: strengthen.'],
@@ -20398,10 +20391,10 @@ VOCABBUILD_CHAPTERS.push({
     vbSec('Prefixes 1 — Numbers', 'Prefix angka berasal dari bahasa Yunani (Greek) dan Latin. Contoh: <b>tri</b>angle (3 sudut), <b>uni</b>form, <b>poly</b>glot (banyak bahasa), <b>multi</b>national, <b>kilo</b>meter, <b>semi</b>circle.' + vbTable(['Angka','Greek','Latin'], AF_NUM.map(r=>['<b>'+r[2]+'</b>', r[0], r[1]]))),
     vbSec('Prefixes 2 — Negative', 'Prefix yang membuat arti kata menjadi negatif atau berlawanan.' + vbTable(['Prefix','Arti','Contoh'], AF_NEG.map(r=>['<b>'+r[0]+'-</b>', r[1], r[2]])) + '<i>Contoh <b>counteract</b>, <b>dysfunction</b>, dan <b>dyslexia</b> saya tambahkan sendiri karena contoh di catatan kurang terbaca atau belum ada.</i>'),
     vbSec('Prefixes 3 — Relationship', 'Prefix yang menunjukkan hubungan, posisi, atau waktu.' + vbTable(['Prefix','Contoh'], AF_RELT.map(r=>['<b>'+r[0]+(r[0].indexOf('+')<0?'-':'')+'</b>', r[1]])) + '<i>Contoh <b>enhance</b> saya tulis sesuai ejaan yang benar (di catatan terbaca enchance).</i>'),
-    vbSec('Suffixes 1 — Noun (Things)', 'Akhiran yang membentuk <mark>noun benda / konsep</mark>.' + afSufSec('n', AF_SUF.slice(0,2)) + '<i>Akhiran -ion / -tion juga muncul sebagai -sion (dari kata berakhiran -t atau -de), misalnya decide → decision.</i>'),
-    vbSec('Suffixes 2 — Noun (Person)', 'Akhiran yang membentuk <mark>noun orang</mark>.' + afSufSec('p', AF_SUF.slice(2,4))),
-    vbSec('Suffixes 3 — Adjective', 'Akhiran yang membentuk <mark>adjective</mark>.' + afSufSec('a', AF_SUF.slice(4,6)) + '<i>Contoh <b>important</b> dan <b>active</b> saya pakai karena tulisan di catatan kurang jelas.</i>'),
-    vbSec('Suffixes 4 — Verb & Adverb', 'Akhiran pembentuk <mark>verb</mark> dan <mark>adverb</mark>.' + afSufSec('v', AF_SUF.slice(6,8)) + '<i>-ise dipakai di Inggris Britania, -ize di Inggris Amerika (personalise / personalize).</i>'),
+    vbSec('Suffixes 1 — Noun (Things)', 'Word Endings untuk <mark>noun benda / konsep</mark>.' + afSufSec('n', AF_SUF.slice(0,1)) + '<i>Akhiran -ion juga muncul sebagai -tion / -sion, dan -ance / -ence di catatan ditulis -nce.</i>'),
+    vbSec('Suffixes 2 — Noun (Person)', 'Word Endings untuk <mark>noun orang</mark>.' + afSufSec('p', AF_SUF.slice(1,2)) + '<i>Akhiran terakhir di catatan terbaca "Cion", saya tulis <b>-cian</b> (musician, technician). Contoh kata saya tambahkan sendiri.</i>'),
+    vbSec('Suffixes 3 — Adjective', 'Word Endings untuk <mark>adjective</mark>.' + afSufSec('a', AF_SUF.slice(2,3)) + '<b>Note</b><br>• <mark>V3</mark> bisa jadi <b>Adjective</b>: a <b>broken</b> window, a <b>tired</b> student, a <b>closed</b> door.<br>• <mark>V-ing</mark> bisa jadi <b>Adjective / Verb</b>: an <b>amazing</b> story (adjective), he is <b>running</b> (verb).'),
+    vbSec('Suffixes 4 — Verb & Adverb', 'Word Endings untuk <mark>verb</mark> dan <mark>adverb</mark>.' + afSufSec('v', AF_SUF.slice(3,5)) + '<i>-ize juga bisa ditulis -ise (Inggris Britania): personalise.</i>'),
     vbSec('Infixes & Circumfixes', '<b>Infix</b> (sisipan) adalah imbuhan yang disisipkan di tengah kata. Dalam bahasa Inggris hampir tidak ada; bahasa Indonesia punya, misalnya <i>tunjuk → telunjuk</i> dan <i>gigi → gerigi</i>.<br><b>Circumfix</b> adalah awalan dan akhiran yang dipasang bersamaan pada satu kata dasar. Contoh Indonesia: <i>ke-…-an</i> (adil → keadilan), <i>per-…-an</i> (kerja → pekerjaan). Contoh Inggris: <i>en-…-en</i> (light → enlighten), <i>be-…-ed</i> (jewel → bejeweled).<br><i>Bagian ini hanya ada judulnya di catatan, contohnya saya tambahkan sendiri.</i>')
   ]
 });
@@ -20458,16 +20451,22 @@ function afBuild(id){
     const byCls = c => uniq(AF_SUF.filter(g=>g[0]===c).reduce((a,g)=>a.concat(g[2].map(r=>r[0])),[]));
     shuf(single).slice(0,25).forEach(x=>{
       const w = x[0].toLowerCase();
-      out.push(mk('Akhiran apa?','<b>'+esc(x[0])+'</b>','Akhiran apa yang dipakai pada kata ini?',x[1],byCls(x[2]),x[0]+' memakai akhiran -'+x[1]+' ('+x[2]+')',c=>tk(c).some(t=>w.endsWith(t))));
+      out.push(mk('Akhiran apa?','<b>'+esc(x[0])+'</b>','Akhiran apa yang dipakai pada kata ini?',x[1],byCls(x[2]).concat(AF_SUF.reduce((a,g)=>a.concat(g[2].map(r=>r[0])),[])),x[0]+' memakai akhiran -'+x[1]+' ('+x[2]+')',c=>tk(c).some(t=>w.includes(t))));
     });
   }
   else if(id==='af-sufcls'){
-    const SC = [['dom','Noun (benda)'],['hood','Noun (benda)'],['ment','Noun (benda)'],['ship','Noun (benda)'],['ness','Noun (benda)'],['ity','Noun (benda)'],['ism','Noun (benda)'],['ion / tion','Noun (benda)'],['ure','Noun (benda)'],['or','Noun (orang)'],['ee','Noun (orang)'],['ist','Noun (orang)'],['eer','Noun (orang)'],['ess','Noun (orang)'],['ful','Adjective'],['less','Adjective'],['ous','Adjective'],['able / ible','Adjective'],['ive','Adjective'],['ize / ise','Verb'],['ify / fy','Verb'],['ward(s)','Adverb'],['wise','Adverb']];
+    const SC = [['ism','Noun (benda)'],['ment','Noun (benda)'],['ance / ence','Noun (benda)'],['ty','Noun (benda)'],['ness','Noun (benda)'],['age','Noun (benda)'],['ion','Noun (benda)'],['ship','Noun (benda)'],['er','Noun (orang)'],['or','Noun (orang)'],['ist','Noun (orang)'],['cian','Noun (orang)'],['ent','Adjective'],['ant','Adjective'],['ful','Adjective'],['ic','Adjective'],['less','Adjective'],['ive','Adjective'],['ous','Adjective'],['al','Adjective'],['able','Adjective'],['ible','Adjective'],['en','Verb'],['ate','Verb'],['ize','Verb'],['ify','Verb'],['ly','Adverb']];
     SC.forEach(r=>out.push(mk('Akhiran → Kelas Kata','<b>-'+esc(r[0])+'</b>','Akhiran ini membentuk kata dengan kelas apa?',r[1],CLS,'-'+r[0]+' membentuk '+r[1])));
   }
   else if(id==='af-cls'){
     const ok = single.filter(x=>!(x[1]==='ing'||x[1]==='ed / en'||(x[1]==='ly'&&x[2]==='Adjective')));
     shuf(ok).slice(0,25).forEach(x=>out.push(mk('Kelas Kata','<b>'+esc(x[0])+'</b>','Kata ini termasuk kelas kata apa?',x[2],CLS,x[0]+' (akhiran -'+x[1]+') = '+x[2])));
+  }
+  else if(id==='af-vform'){
+    const V = ['Adjective','Verb','Adverb'];
+    [['a <b>broken</b> window','V3','Adjective'],['a <b>tired</b> student','V3','Adjective'],['the <b>closed</b> door','V3','Adjective'],['a <b>fallen</b> tree','V3','Adjective'],['an <b>amazing</b> story','V-ing','Adjective'],['a <b>boring</b> movie','V-ing','Adjective'],['He is <b>running</b> fast.','V-ing','Verb'],['She is <b>reading</b> a book.','V-ing','Verb']].forEach(r=>{
+      out.push({kind:'choice',label:'V3 / V-ing',prompt:r[0],ask:'Kata tebal ini ('+r[1]+') berfungsi sebagai apa?',options:V.map((x,i)=>['o'+i,x]),answer:'o'+V.indexOf(r[2]),explain:r[1]+' di sini berfungsi sebagai '+r[2]+'. V3 bisa jadi Adjective; V-ing bisa jadi Adjective / Verb.'});
+    });
   }
   else if(id==='af-sent'){
     AF_SENT.forEach(r=>{
@@ -20490,6 +20489,8 @@ VB_PRACTICE_SETS.push(
  {id:'af-cls', icon:'🧬', title:'Kelas Kata', sub:'Noun, adjective, verb, adverb', n:()=>afBuild('af-cls').length},
  {id:'af-sent', icon:'📝', title:'Lengkapi Kalimat', sub:'Pilih kata berimbuhan yang benar', n:()=>AF_SENT.length}
 );
+VB_PRACTICE_SETS.push({id:'af-vform', icon:'🔄', title:'V3 & V-ing', sub:'Adjective atau Verb?', n:()=>afBuild('af-vform').length});
+VB_SET_CH['af-vform']='vb-ch16';
 Object.assign(VB_SET_CH, {'af-num':'vb-ch16','af-numrev':'vb-ch16','af-neg':'vb-ch16','af-negpick':'vb-ch16','af-rel':'vb-ch16','af-suf':'vb-ch16','af-sufcls':'vb-ch16','af-cls':'vb-ch16','af-sent':'vb-ch16'});
 
 
@@ -20640,7 +20641,7 @@ function renderVbResult(){
    Ketik semua prefix / suffix dari ingatan, lalu dikoreksi:
    benar, kurang, dan salah. Data diambil dari AF_NUM / AF_NEG / AF_RELT / AF_SUF.
    ============================================================ */
-const ES_EXTRA = {'ion / tion':['sion'], 'octa':['octo'], 'mili':['milli','mille'], 'deca':['deka'], 'hecto':['hekto'], 'octo':['okto']};
+const ES_EXTRA = {'ance / ence':['nce'], 'ion':['tion','sion'], 'ty':['ity'], 'cian':['ian','cion'], 'ize':['ise'], 'ion / tion':['sion'], 'octa':['octo'], 'mili':['milli','mille'], 'deca':['deka'], 'hecto':['hekto'], 'octo':['okto']};
 function esNorm(x){ return String(x).toLowerCase().replace(/[^a-z]/g,''); }
 function esAliases(key){
   const out = [];
@@ -20670,16 +20671,11 @@ const ES_SETS = [
   items:()=>AF_NEG.map(r=>({label:esLabel(r[0],true), al:esAliases(r[0]), info:r[1]+' · '+r[2]}))},
  {id:'es-rel', grp:'Prefixes', icon:'🔗', title:'Relationship', sub:'ambi, amphi, pro, co, ...', ask:'Sebutkan SEMUA prefix <b>Relationship</b> (hubungan, posisi, waktu).',
   items:()=>{ const o=[]; AF_RELT.forEach(r=>{ String(r[0]).replace(/\s*\+.*$/,'').split('/').map(x=>x.trim()).forEach(p=> o.push({label:p+'-', al:esAliases(p), info:r[1]})); }); return o; }},
- {id:'es-nt', grp:'Suffixes', icon:'📦', title:'Noun (Things)', sub:'age, al, dom, hood, ing, ...', ask:'Sebutkan SEMUA suffix pembentuk <b>Noun Things</b> (Verbs / Nouns +).', items:()=>esSufItems([0])},
- {id:'es-nt2', grp:'Suffixes', icon:'📦', title:'Noun ← Adjectives', sub:'cy/acy, ance/ence, ity, ness, ...', ask:'Sebutkan SEMUA suffix pembentuk <b>Noun</b> dari <b>Adjectives +</b>.', items:()=>esSufItems([1])},
- {id:'es-np', grp:'Suffixes', icon:'🧑', title:'Noun (Person) — semua', sub:'dari Verbs + Nouns', ask:'Sebutkan SEMUA suffix pembentuk <b>Noun (orang)</b>, baik dari Verbs maupun dari Nouns.', items:()=>esSufItems([2,3])},
- {id:'es-np1', grp:'Suffixes', icon:'🧑', title:'Noun Person ← Verbs', sub:'or, ee, er, ess, ant/ent', ask:'Sebutkan SEMUA suffix <b>Noun (orang)</b> yang dibentuk dari <b>Verbs +</b>.', items:()=>esSufItems([2])},
- {id:'es-np2', grp:'Suffixes', icon:'🧑', title:'Noun Person ← Nouns', sub:'ist, ian, ish/ese, eer', ask:'Sebutkan SEMUA suffix <b>Noun (orang)</b> yang dibentuk dari <b>Nouns +</b>.', items:()=>esSufItems([3])},
- {id:'es-adj', grp:'Suffixes', icon:'🎨', title:'Adjective — semua', sub:'dari Nouns + Verbs', ask:'Sebutkan SEMUA suffix pembentuk <b>Adjective</b>, baik dari Nouns maupun dari Verbs.', items:()=>esSufItems([4,5])},
- {id:'es-adj1', grp:'Suffixes', icon:'🎨', title:'Adjective ← Nouns', sub:'al, ary, ful, ic, ish, ...', ask:'Sebutkan SEMUA suffix <b>Adjective</b> yang dibentuk dari <b>Nouns +</b>.', items:()=>esSufItems([4])},
- {id:'es-adj2', grp:'Suffixes', icon:'🎨', title:'Adjective ← Verbs', sub:'able/ible, ant/ent, ed/en, ...', ask:'Sebutkan SEMUA suffix <b>Adjective</b> yang dibentuk dari <b>Verbs +</b>.', items:()=>esSufItems([5])},
- {id:'es-verb', grp:'Suffixes', icon:'⚙️', title:'Verb', sub:'ate, fy/ify, en, ise/ize', ask:'Sebutkan SEMUA suffix pembentuk <b>Verb</b>.', items:()=>esSufItems([6])},
- {id:'es-adv', grp:'Suffixes', icon:'🏃', title:'Adverb', sub:'ly, ward(s), wise', ask:'Sebutkan SEMUA suffix pembentuk <b>Adverb</b>.', items:()=>esSufItems([7])}
+ {id:'es-nt', grp:'Suffixes', icon:'📦', title:'Noun (Things)', sub:'ism, ment, nce, ty, ness, age, ion, ship', ask:'Sebutkan SEMUA suffix <b>Noun (Thing) Endings</b>.', items:()=>esSufItems([0])},
+ {id:'es-np', grp:'Suffixes', icon:'🧑', title:'Noun (Person)', sub:'er, or, ist, cian', ask:'Sebutkan SEMUA suffix <b>Noun (Person) Endings</b>.', items:()=>esSufItems([1])},
+ {id:'es-adj', grp:'Suffixes', icon:'🎨', title:'Adjective', sub:'ent, ant, ful, ic, less, ive, ous, al, able, ible', ask:'Sebutkan SEMUA suffix <b>Adjective Endings</b>.', items:()=>esSufItems([2])},
+ {id:'es-verb', grp:'Suffixes', icon:'⚙️', title:'Verb', sub:'en, ate, ize, ify', ask:'Sebutkan SEMUA suffix <b>Verb Endings</b>.', items:()=>esSufItems([3])},
+ {id:'es-adv', grp:'Suffixes', icon:'🏃', title:'Adverb', sub:'ly', ask:'Sebutkan SEMUA suffix <b>Adverb Endings</b>.', items:()=>esSufItems([4])}
 ];
 function esBestGet(){ try{ return JSON.parse(localStorage.getItem('vbEssayBest')||'{}'); }catch(e){ return {}; } }
 function esBestSet(id, pct){ try{ const b=esBestGet(); if(!(b[id]>=pct)){ b[id]=pct; localStorage.setItem('vbEssayBest', JSON.stringify(b)); } }catch(e){} }
