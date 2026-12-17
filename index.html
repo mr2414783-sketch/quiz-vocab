@@ -20462,6 +20462,9 @@ function afBuild(id){
     const ok = single.filter(x=>!(x[1]==='ing'||x[1]==='ed / en'||(x[1]==='ly'&&x[2]==='Adjective')));
     shuf(ok).slice(0,25).forEach(x=>out.push(mk('Kelas Kata','<b>'+esc(x[0])+'</b>','Kata ini termasuk kelas kata apa?',x[2],CLS,x[0]+' (akhiran -'+x[1]+') = '+x[2])));
   }
+  else if(id==='af-mix'){
+    [['af-suf',8],['af-sufcls',8],['af-cls',8],['af-sent',8],['af-vform',3]].forEach(r=>afBuild(r[0]).slice(0,r[1]).forEach(q=>out.push(q)));
+  }
   else if(id==='af-vform'){
     const V = ['Adjective','Verb','Adverb'];
     [['a <b>broken</b> window','V3','Adjective'],['a <b>tired</b> student','V3','Adjective'],['the <b>closed</b> door','V3','Adjective'],['a <b>fallen</b> tree','V3','Adjective'],['an <b>amazing</b> story','V-ing','Adjective'],['a <b>boring</b> movie','V-ing','Adjective'],['He is <b>running</b> fast.','V-ing','Verb'],['She is <b>reading</b> a book.','V-ing','Verb']].forEach(r=>{
@@ -20491,6 +20494,8 @@ VB_PRACTICE_SETS.push(
 );
 VB_PRACTICE_SETS.push({id:'af-vform', icon:'🔄', title:'V3 & V-ing', sub:'Adjective atau Verb?', n:()=>afBuild('af-vform').length});
 VB_SET_CH['af-vform']='vb-ch16';
+VB_PRACTICE_SETS.push({id:'af-mix', icon:'🎯', title:'Latihan Gabungan Suffix', sub:'Noun + Adjective + Verb + Adverb', n:()=>afBuild('af-mix').length});
+VB_SET_CH['af-mix']='vb-ch16';
 Object.assign(VB_SET_CH, {'af-num':'vb-ch16','af-numrev':'vb-ch16','af-neg':'vb-ch16','af-negpick':'vb-ch16','af-rel':'vb-ch16','af-suf':'vb-ch16','af-sufcls':'vb-ch16','af-cls':'vb-ch16','af-sent':'vb-ch16'});
 
 
@@ -20672,6 +20677,7 @@ const ES_SETS = [
  {id:'es-rel', grp:'Prefixes', icon:'🔗', title:'Relationship', sub:'ambi, amphi, pro, co, ...', ask:'Sebutkan SEMUA prefix <b>Relationship</b> (hubungan, posisi, waktu).',
   items:()=>{ const o=[]; AF_RELT.forEach(r=>{ String(r[0]).replace(/\s*\+.*$/,'').split('/').map(x=>x.trim()).forEach(p=> o.push({label:p+'-', al:esAliases(p), info:r[1]})); }); return o; }},
  {id:'es-nt', grp:'Suffixes', icon:'📦', title:'Noun (Things)', sub:'ism, ment, nce, ty, ness, age, ion, ship', ask:'Sebutkan SEMUA suffix <b>Noun (Thing) Endings</b>.', items:()=>esSufItems([0])},
+ {id:'es-sufall', grp:'Suffixes', icon:'🎯', title:'Gabungan — semua suffix', sub:'Noun, Adjective, Verb, Adverb', ask:'Sebutkan SEMUA suffix: <b>Noun (Thing &amp; Person), Adjective, Verb, dan Adverb</b>.', items:()=>esSufItems([0,1,2,3,4])},
  {id:'es-np', grp:'Suffixes', icon:'🧑', title:'Noun (Person)', sub:'er, or, ist, cian', ask:'Sebutkan SEMUA suffix <b>Noun (Person) Endings</b>.', items:()=>esSufItems([1])},
  {id:'es-adj', grp:'Suffixes', icon:'🎨', title:'Adjective', sub:'ent, ant, ful, ic, less, ive, ous, al, able, ible', ask:'Sebutkan SEMUA suffix <b>Adjective Endings</b>.', items:()=>esSufItems([2])},
  {id:'es-verb', grp:'Suffixes', icon:'⚙️', title:'Verb', sub:'en, ate, ize, ify', ask:'Sebutkan SEMUA suffix <b>Verb Endings</b>.', items:()=>esSufItems([3])},
